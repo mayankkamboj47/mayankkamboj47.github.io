@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plan 3: the split start</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  :root{
+    --sand:#f6efe3; --ink:#2b2118; --muted:#7a6a58; --line:#e3d6c2;
+    --d1:#c2410c; --d2:#a16207; --d3:#0f766e; --d4:#7c3aed; --d5:#be123c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--sand);line-height:1.45}
+  header{padding:1.4rem 1.2rem .6rem;max-width:1200px;margin:0 auto}
+  h1{font-size:1.6rem;margin:0 0 .3rem;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0}
+  .stats{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem}
+  .stat b{display:block;font-size:1.15rem}
+  .stat span{color:var(--muted);font-size:.8rem}
+  main{max-width:1200px;margin:0 auto;padding:0 1.2rem 2rem;display:grid;grid-template-columns:1fr 420px;gap:1rem}
+  #map{height:640px;border-radius:12px;border:1px solid var(--line);position:sticky;top:.8rem}
+  .tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .8rem}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
+  .tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .day{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.8rem}
+  .day h2{font-size:1.05rem;margin:0 0 .2rem;display:flex;align-items:center;gap:.5rem}
+  .dot{width:.8rem;height:.8rem;border-radius:50%;display:inline-block;flex:none}
+  .leg{color:var(--muted);font-size:.88rem;margin:0 0 .6rem}
+  .day p{margin:.4rem 0;font-size:.93rem}
+  ul.stops{list-style:none;padding:0;margin:.5rem 0 0}
+  ul.stops li{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem 0;border-top:1px dashed var(--line);font-size:.9rem;cursor:pointer}
+  ul.stops li:hover{color:var(--d1)}
+  .stopname{display:flex;align-items:center;gap:.6rem}
+  .stopname img{width:84px;height:56px;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
+  .credits a{color:var(--muted)}
+  .tag{font-size:.75rem;border-radius:999px;padding:.05rem .5rem;white-space:nowrap;align-self:center}
+  .t0{background:#dcfce7;color:#166534}
+  .tw{background:#e0f2fe;color:#075985}
+  .ts{background:#fef3c7;color:#92400e}
+  .tl{background:#fee2e2;color:#991b1b}
+  .tn{background:#ede9fe;color:#5b21b6}
+  .legend{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.78rem;margin:.2rem 0 .8rem}
+  table{border-collapse:collapse;width:100%;font-size:.88rem}
+  td,th{padding:.35rem .3rem;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap}
+  section.extra{max-width:1200px;margin:0 auto;padding:0 1.2rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}
+  section.extra .day h2{display:block}
+  .note{color:var(--muted);font-size:.8rem}
+  footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2rem;color:var(--muted);font-size:.8rem}
+  @media (max-width:900px){
+    main,section.extra{grid-template-columns:1fr}
+    #map{height:420px;position:relative;top:0}
+  }
+</style>
+<style>
+  nav.plans{max-width:1200px;margin:0 auto;padding:.8rem 1.2rem 0;font-size:.85rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--muted)}
+  nav.plans a{color:var(--ink)}
+  .vt{display:inline-block;width:1.6rem;border-top:3px dashed #555;vertical-align:middle;margin-right:.3rem}
+</style>
+</head>
+<body>
+<nav class="plans"><a href="../">Original 5-day plan</a> · <a href="../plan-1/">Plan 1: reversed loop</a> · <a href="../plan-2/">Plan 2: Jaipur loop</a> · <b>Plan 3: split start</b></nav>
+<header>
+  <h1>Plan 3: the split start</h1>
+  <p class="sub">Sat 19 to Wed 23 Dec 2026. Two leave by car on Saturday; the other two take the Saturday night train to Jaipur and are picked up on Sunday morning. Then Pushkar, Jodhpur, the Sam dunes, Jaisalmer, Bikaner and home.</p>
+  <div class="stats"><div class="stat"><b>about 2,180 km</b><span>by car</span></div><div class="stat"><b>about 36 h</b><span>of driving</span></div><div class="stat"><b>4 nights</b><span>Bagru, Jodhpur, desert camp, Bikaner</span></div><div class="stat"><b>about ₹50,000</b><span>for four without the zipline</span></div></div>
+</header>
+<main>
+  <div id="map" role="region" aria-label="Map of the route"></div>
+  <div>
+    
+    <div class="tabs" role="group" aria-label="Show a day" id="dtabs"></div>
+    <div class="legend">
+      <span class="tag t0">on the road</span>
+      <span class="tag tw">a short walk</span>
+      <span class="tag ts">small detour</span>
+      <span class="tag tl">long detour</span>
+      <span class="tag tn">overnight</span>
+    </div>
+    <div id="days"></div>
+  </div>
+</main>
+<section class="extra">
+<div class="day"><h2>Where you sleep</h2><table><tr><th>Night</th><th>Stay</th><th>Rate</th></tr><tr><td>Sat 19</td><td>Hotel Highway King, Bagru, 1 room for two</td><td>about ₹3,440</td></tr><tr><td>Sun 20</td><td>RTDC Ghoomar, Jodhpur, 2 Deluxe rooms</td><td>about ₹4,200</td></tr><tr><td>Mon 21</td><td>RTDC Sam Dhani, Sam dunes, 2 Swiss tents</td><td>about ₹8,400</td></tr><tr><td>Tue 22</td><td>Hotel Shri Gourav, Bikaner</td><td>about ₹1,800 for all four</td></tr></table><p class="note">On 15 Dec, 49 of 60 Ghoomar rooms were free for 20 Dec and 4 of 10 camp tents for 21 Dec. Nothing is booked.</p></div><div class="day"><h2>What it costs for four (estimates)</h2><table><tr><td>Fuel, about 2,180 km at ₹8 a km</td><td>₹17,500</td></tr><tr><td>Tolls</td><td>₹3,000</td></tr><tr><td>Rooms, 3 nights</td><td>₹9,440</td></tr><tr><td>Desert camp, 2 tents</td><td>₹8,400</td></tr><tr><td>Train, 2 seats in 3A</td><td>₹1,380</td></tr><tr><td>Food outside the camp</td><td>₹6,000</td></tr><tr><td>Jeep on the dunes</td><td>₹2,000</td></tr><tr><td>Tickets and extras</td><td>₹2,000</td></tr><tr><td>Zipline, optional</td><td>₹6,800</td></tr><tr><th>Total</th><th>about ₹56,500, or about ₹49,700 without the zipline</th></tr></table></div><div class="day"><h2>The desert camp</h2>
+<p>RTDC Sam Dhani, a non-AC Swiss tent on the Sam dunes, about 40 km past Jaisalmer. RTDC lists the night as the tent, breakfast, either lunch or dinner, a camel safari and a cultural programme. A tent is ₹4,000 for two plus ₹1,500 for each extra person, plus 5% GST, so two tents for four come to about ₹8,400, about ₹2,100 each.</p>
+<p>Jeep ride: jeeps leave from the Sam dunes parking, about ₹2,000 for a whole 6-seat jeep for an hour (Rajputana Cabs' listed rate, which it says rises from 23 Dec).</p>
+<p>Cancelling RTDC bookings: you pay in full when you book. Cancel 14 days to 24 hours before arrival and RTDC keeps 50%; inside 24 hours or a no-show, it keeps all of it. Dates can't be changed and one tent can't be dropped from a booking; you cancel the whole booking and book again. Check-in and check-out are at 12 noon.</p>
+<p class="note">On 15 Dec at 9:40 PM, 4 of the 10 Swiss tents were free for the night of 21 Dec. This is the night most likely to fill, so book it first.</p></div><div class="day"><h2>Good to know</h2><p><strong>The solo driver:</strong> one person drives all of Saturday, about 7.5 hours. Breaks every 2 hours, no night driving, and an early night at Bagru. On Sunday that person, now rested, should drive while the train pair sleep.</p><p><strong>The train pair:</strong> they miss Jaipur. Keep a phone charged to track the train live on Sunday morning.</p><p><strong>Fog:</strong> IMD's warning on 14 Dec was for dense fog in Haryana, Punjab and Delhi until 18 Dec, with no warning yet for the days after. Check again the evening before you leave, and slow right down if it comes in on the dark morning stretch.</p>
+<p><strong>Drivers:</strong> swap every 2 hours, and keep the person in the front seat awake and talking on the 4 AM starts. Packed breakfast saves a stop.</p><p><strong>Watch list:</strong> this plan matches the rooms already being watched (Ghoomar on Sun 20, the camp on Mon 21).</p></div><div class="day"><h2>What to bring, and easy things to miss</h2>
+<p><strong>Papers:</strong> ID for all four (RTDC asks every guest), licence, RC, insurance and pollution certificate, FASTag topped up, and a full tank before each empty stretch.</p>
+<p><strong>Car:</strong> a service check before you leave (tyres and spare, oil, coolant, brakes, fog lamps, wipers), jack and puncture kit.</p>
+<p><strong>Cold and sand:</strong> jackets for the camp night, caps, sunglasses, a scarf against blowing sand, sunscreen, lip balm, closed shoes.</p>
+<p><strong>Phones:</strong> power bank, car charger, Google Maps downloaded offline for western Rajasthan, screenshots of bookings. Signal near Sam and on the desert roads is weak.</p>
+<p><strong>Money:</strong> cash in small notes for camel men, dhabas, tips and parking, since UPI can fail in the dunes.</p>
+<p><strong>Health:</strong> a small first-aid kit, ORS, motion-sickness tablets, regular medicines, water and snacks for the long stretches.</p>
+<p><strong>Places:</strong> Pushkar serves no meat, eggs or alcohol. Temples ask for shoes off, so carry socks. Mehrangarh charges extra for cameras.</p></div>
+</section>
+<footer>
+  Lines on the map follow the actual roads (OpenStreetMap routing), so they can differ a little from the road Google picks on the day. Drive times are from Google Maps on the evening of 16 Dec 2026 unless marked as an estimate; traffic and fog on the day will change them. Prices are estimates and nothing is booked. 
+  <p class="credits" id="credits">Photos from Wikimedia Commons; tap a name to see the photographer and licence: </p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const DATA = {"variants": [{"name": "Split start", "days": [{"title": "Sat 19 Dec: two drive to Jaipur, two take the night train", "leg": "Car: about 510 km, about 7.5 h, one driver the whole way. Train: Ambala Cantt 8:38 PM, Jaipur 6:10 AM", "route": [["y_jaipur_bagru", false]], "train": [[[30.3385, 76.8268], [26.9196, 75.7873]]], "text": ["Two leave at 4 AM by car. Only one of them drives today, so stop every 2 hours, take a proper lunch break, and keep Jaipur sightseeing light so the driver is fresh for Sunday.", "The other two leave home by about 7 PM for Ambala Cantt (about an hour away) and take train 12984, the Chandigarh–Ajmer Garib Rath, overnight to Jaipur Junction. 3A is ₹690 each, and 107 seats were free when checked on 16 Dec."], "timeline": [["4:00 AM", "Car leaves home"], ["about noon", "Jaipur, light afternoon"], ["evening", "Hotel at Bagru, driver sleeps early"], ["8:38 PM", "Train leaves Ambala Cantt"]], "stops": [["Yamunanagar", 30.129, 77.2674, "start", "", true], ["Amber Fort", 26.9854865, 75.8513454, "road", "open till 9 PM", true], ["Jal Mahal", 26.9534584, 75.8461235, "road", "", true], ["Hawa Mahal", 26.9240458, 75.8267144, "road", "", true], ["City Palace", 26.9257943, 75.8236714, "walk", "", false], ["Albert Hall Museum", 26.9115849, 75.819412, "road", "", true], ["Hotel Highway King, Bagru", 26.8304307, 75.5708461, "night", "1 room for the two of you", true], ["Ambala Cantt station", 30.3385, 76.8268, "train", "train 12984 at 8:38 PM", false]], "extra": "Backup train: 12414 Pooja Express, Ambala 12:50 AM, Jaipur 9:35 AM, but every class was waitlisted on 16 Dec."}, {"title": "Sun 20 Dec: pick up at Jaipur Junction, Pushkar, Jodhpur", "leg": "about 355 km, about 7 h (estimate)", "route": [["bagru_jpjn_pushkar_ghoomar", false]], "text": ["The rested driver from Saturday drives today. The two off the train may be sleepy, so they can sleep in the back until Pushkar. Fog can make the train late; up to about 3 hours late still works."], "timeline": [["5:30 AM", "Leave Bagru"], ["6:10 AM", "Pick up at Jaipur Junction"], ["about 11:30 AM", "Pushkar, lunch by the lake"], ["evening", "Jodhpur"]], "stops": [["Hotel Highway King, Bagru", 26.8304307, 75.5708461, "start", "", true], ["Jaipur Junction station", 26.9196, 75.7873, "train", "train due 6:10 AM", true], ["Kishangarh marble yard", 26.6159939, 74.865318, "small", "about 9 minutes extra", false], ["Ajmer Sharif Dargah", 26.4561, 74.6282, "small", "about 8 km off", false], ["Pushkar lake", 26.4897404, 74.5558682, "road", "lunch", true], ["Brahma temple, Pushkar", 26.4874255, 74.5489438, "walk", "shut about 1:30 to 3 PM", false], ["RTDC Ghoomar, Jodhpur", 26.2900157, 73.0341086, "night", "Deluxe room with breakfast", true]]}, {"title": "Mon 21 Dec: zipline in Jodhpur, sunset in the dunes", "leg": "about 330 km, about 5.5 h", "route": [["sam_jod", true]], "text": ["The zipline over Mehrangarh at 9:30, then west to the dunes for the camel ride at sunset, dinner and a folk show."], "stops": [["RTDC Ghoomar, Jodhpur", 26.2900157, 73.0341086, "start", "", true], ["Mehrangarh Fort and zipline", 26.2981883, 73.0186098, "road", "9:30 slot, from ₹1,699 each", true], ["Jaswant Thada", 26.3040998, 73.0253613, "road", "next to the fort", false], ["Pokaran Fort", 26.9201979, 71.9154552, "road", "", true], ["Jaisalmer War Museum", 26.9407829, 71.0265504, "road", "", true], ["RTDC Sam Dhani, Sam dunes", 26.8619921, 70.5401756, "night", "", true]]}, {"title": "Tue 22 Dec: Jaisalmer, then across to Bikaner", "leg": "about 370 km, about 6 h", "route": [["bik_jsm_sam", true]], "text": ["Sunrise on the dunes, the fort in the morning, then the empty road to Bikaner."], "stops": [["RTDC Sam Dhani, Sam dunes", 26.8619921, 70.5401756, "start", "", true], ["Jaisalmer Fort", 26.9124555, 70.9126093, "road", "", true], ["Patwon ki Haveli", 26.9163645, 70.9143452, "walk", "", false], ["Gadisar lake", 26.9085788, 70.9231001, "road", "", false], ["Pokaran Fort", 26.9201979, 71.9154552, "small", "", false], ["Ramdevra temple", 27.01, 71.92, "road", "", false], ["Khichan crane village", 27.135, 72.415, "small", "about 3 km off", false], ["Kolayat lake and temples", 27.8333, 72.95, "small", "about 5 km off", false], ["Gajner lake and palace", 27.9527, 73.057, "small", "about 2 km off", false], ["Hotel Shri Gourav, Bikaner", 28.0130259, 73.3157948, "night", "about ₹1,800 for all four", true]]}, {"title": "Wed 23 Dec: Bikaner to home", "leg": "574 km, about 9 h 42 (Google). Leave by 6 AM", "route": [["y_bik", true]], "text": ["Home in daylight via Hisar."], "stops": [["Hotel Shri Gourav, Bikaner", 28.0130259, 73.3157948, "start", "", true], ["Junagarh Fort", 28.0219586, 73.3179962, "road", "opens at 10, so only from outside", true], ["Shri Dungargarh", 28.08, 74.02, "road", "", false], ["Fatehpur painted havelis", 27.9993, 74.9617, "small", "about 3 km off", false], ["Firoz Shah palace, Hisar", 29.1663, 75.7206, "small", "", false], ["Brahma Sarovar, Kurukshetra", 29.96, 76.83, "small", "about 1 km off", false], ["Yamunanagar", 30.129, 77.2674, "home", "", true]]}]}], "poly": {"y_bik": "cq{vDghrvMzfQrlTjuF`aRduF|{~@kyB`aWrqDtkJplQhrRbsFcfDdrI~dBvtLhbc@bgUleY_\\xoHb}Mdr_@||YdlCjkGraMdiQlfLfd@j_ObsJniInbLoaIfnPn~M|{a@roD~jZl|TfdDp~PlwIroAblQ~wYxda@lp]pvBjrHdeExdCfck@~jJjyFmmAcdFbhe@pI|gd@x|BtjSy_Gdij@hu@tzM_eFlg`AndFdpb@}_@x`Q~dInaa@mDvnJ", "bik_jsm_sam": "ih~iDmon~LiyAfvA~\\hhB}lAjuLecBvbBxu@|zIp|KviJ|o@znJ|~M~~I~aDvxK`zKvbNvbBlmG~zD|gBxqKfoN|rMnoH~{Wbvb@l|BfzHfoTduLlsQ`jBfwFs_HrtLwuDbuFnkBdlAjuEkU~gDdsNt`b@jn@rx]ofApcAbWphGznCbpCjuL|t@wwDngTo{CbsHmmD~iCmgDtcQj`Af|Kol@hmFvn@ljPn}Snp}@dPdaDsgBfoBwXb_GhhDxdTws@frEtK`zPxgC|aSvyBdjDaD~rJlzB`~FwT`gB", "sam_jod": "in}bDekpmLvTagBmzBa~F`D_sJwyBejDshCwaSuLqyPtkAmfFmcEmsT|^}_FlfBilBePeaDo}Sop}@wn@mjPnl@imFk`Ag|KlgDucQlmD_jCn{CcsHvCuxCpfDweLF}_EdjAcx@ppHgpUhuBgyOl\\imQdwC{kGtKw|Ih}MqcCl_GbiAvwXof@hgC{tGtwEwqCh~F_o@j{FaeFpNkyF`tFwrAbuAglCduDin@pwFizFc}@}rBf~EykIooEalIbMs_Qc|@wvDh|A}hSe~Bi}Mn{D_sDoBsxBhbAtY", "jod_y_osrm": "sum_Dknw|LmidAga]yvSif\\yxj@cuNux^mws@o`@cxN_xOuvAskLgpYsr^_oXcbJyzt@edWwuOacOcrs@kje@cue@ytQicMigt@msGek}@c_fAo|IauA_~CowP{lZc_U}za@yoDsmPe}MwdLz_IqtJykI}b@_}NavY_jZi~YujC_~Lwbi@chUmgYctLeac@seQn`Ay_W{}]vyBicWyuFc|~@s|Xong@", "y_jaipur_bagru": "cq{vDghrvMf}Xtng@beDvioAvvnJ|aaBnoj@ziDfqOmzTp}nAnqt@jtr@mDbdVz_TvfKhnCbkA~r@p|Nzpo@", "bagru_mehr": "wgwbDixflMz}Ilce@p|Cb~HlqN|fTtsB~_O|gEvjLfuD`}^imAhaGrdAx}CfeEn~E~xG|dQhkFov@jdEfnAliNjzObd@tmCrqMt_Mpf@`fC~tOlbK~uFdiMxpHnwFl~@`wCmVlaKd~ChgDjK|}QeiA|BmbDjrDgqE`qJuvE|eEgbDbdNyFrqWe}A~uF`fAlxC}r@hgNymHd`\\miBrhO|MxwKfyAtpHgf@~xGrxB`sQcxCppLh`@vrIktDyFvAzwB", "bagru_jpjn_pushkar_ghoomar": "wgwbDixflMy{GmoZ}sF{mOe_@|m@tjBzoAleGphSt}Ojyx@p|Cb~HjwNlsTrjB~iNt{Fn~RreCl|XckAvpGtgGfdJzbHxnQix@qRwrEfhOjwKreLa}BzoBmcDxXwtCnnGcj@pbD`x@dnCogAb{JanCzzEmxBrfNmeEniLoPp|W|wEv`Fn{EkgAhqGufEryGlTnuEusA|yJzmD`aHlhKrvEr|C`}OpzDziAlbDlz@h@sG~tWe}A~uF`fAlxC}r@hgNymHd`\\giBbfOvMhzKfyAtpHgf@~xGrxB`sQcxCppLh`@vrIyqBbQ"}, "photos": {"Amber Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/960px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg", "Jal Mahal": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg/960px-Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg", "Hawa Mahal": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg", "City Palace": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Chandra_Mahal%2C_City_Palace%2C_Jaipur%2C_20191218_0951_9043.jpg/960px-Chandra_Mahal%2C_City_Palace%2C_Jaipur%2C_20191218_0951_9043.jpg", "Jantar Mantar": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Jantar_Mantar_at_Jaipur.jpg/960px-Jantar_Mantar_at_Jaipur.jpg", "Albert Hall Museum": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Albert_Hall_%28_Jaipur_%29.jpg/960px-Albert_Hall_%28_Jaipur_%29.jpg", "Birla Mandir": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Birla_Mandir_Jaipur_%282022-07%29.jpg/960px-Birla_Mandir_Jaipur_%282022-07%29.jpg", "Kishangarh marble yard": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/This_Place%28Dumping_Yard%29_belong_to_the_Kishangarh%2C_Rajasthan._%22Moon_land_of_Rajasthan%22.jpg/960px-This_Place%28Dumping_Yard%29_belong_to_the_Kishangarh%2C_Rajasthan._%22Moon_land_of_Rajasthan%22.jpg", "Ana Sagar lake, Ajmer": "https://upload.wikimedia.org/wikipedia/commons/f/f1/The_Anas%C4%81gar_Lake_1_PHOTOGRAPHED_BY_FATEH.RawKEy.jpg", "Pushkar lake": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg/960px-Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg", "Brahma temple, Pushkar": "https://upload.wikimedia.org/wikipedia/commons/3/39/Brahma_Temple%2C_Pushkar.jpg", "Mehrangarh Fort and zipline": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mehrangarh_Fort_sanhita.jpg/960px-Mehrangarh_Fort_sanhita.jpg", "Jaswant Thada": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Jaswant_Thada_Dawn.jpg/960px-Jaswant_Thada_Dawn.jpg", "Umaid Bhawan museum": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg/960px-1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg", "Mandore Garden": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Temples_at_Mandor_%284571805346%29.jpg/960px-Temples_at_Mandor_%284571805346%29.jpg", "Pokaran Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Pokhran_Fort.JPG/960px-Pokhran_Fort.JPG", "Jaisalmer War Museum": "https://upload.wikimedia.org/wikipedia/commons/6/69/The_Honour_Walls_at_Jaisalmer_War_Museum.jpg", "Jaisalmer Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Jaisalmer_forteresse.jpg/960px-Jaisalmer_forteresse.jpg", "Patwon ki Haveli": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Patwon_Ki_Haveli_-_26140771308.jpg/960px-Patwon_Ki_Haveli_-_26140771308.jpg", "Gadisar lake": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Main_entrance_of_Gadisar_Lake.jpg/960px-Main_entrance_of_Gadisar_Lake.jpg", "Kuldhara abandoned village": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Kuldhara%2C_an_abandoned_village_%2830738705327%29.jpg/960px-Kuldhara%2C_an_abandoned_village_%2830738705327%29.jpg", "Bada Bagh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Resting_places.jpg/960px-Resting_places.jpg", "Karni Mata temple, Deshnoke": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/20191212_%C5%9Awi%C4%85tynia_Karni_Maty_w_De%C5%9Bnok_1031_8078_DxO.jpg/960px-20191212_%C5%9Awi%C4%85tynia_Karni_Maty_w_De%C5%9Bnok_1031_8078_DxO.jpg", "Camel research centre": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Camels_at_Camel_Research_Farm%2C_Bikaner.jpg/960px-Camels_at_Camel_Research_Farm%2C_Bikaner.jpg", "Lalgarh Palace": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/The_Laxmi_Niwas_Palace%2C_Bikaner%2C_Rajasthan.jpg/960px-The_Laxmi_Niwas_Palace%2C_Bikaner%2C_Rajasthan.jpg", "Junagarh Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/India_Bikaner_Junagarh_Fort.jpg/960px-India_Bikaner_Junagarh_Fort.jpg", "Bhandasar Jain temple": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Bhandasar_Jain_temple_exterior_-_1.jpg/960px-Bhandasar_Jain_temple_exterior_-_1.jpg", "RTDC Sam Dhani, Sam dunes": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Thar_desert_Rajasthan_India.jpg/960px-Thar_desert_Rajasthan_India.jpg", "Fatehpur painted havelis": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Le_Prince_Haveli_courtyard.JPG/960px-Le_Prince_Haveli_courtyard.JPG", "Brahma Sarovar, Kurukshetra": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Holy_pic_kkr.jpg/960px-Holy_pic_kkr.jpg", "Firoz Shah palace, Hisar": "https://upload.wikimedia.org/wikipedia/commons/9/99/Fort_of_Firoz_Shah_Tughlaq_at_Hisar.jpg", "Shri Dungargarh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Sri_Dungargarh_Ramkishan_Suthar.jpg/960px-Sri_Dungargarh_Ramkishan_Suthar.jpg", "Gajner lake and palace": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Gajner_Wildlife_Sanctuary-MBP-20131009.jpg/960px-Gajner_Wildlife_Sanctuary-MBP-20131009.jpg", "Khichan crane village": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/RJ_SH_19-Khichan-1-20131009.jpg/960px-RJ_SH_19-Khichan-1-20131009.jpg", "Ramdevra temple": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ramdevra-02-20131009.jpg/960px-Ramdevra-02-20131009.jpg", "Nagaur fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Nagaur_Fort.JPG/960px-Nagaur_Fort.JPG", "Salasar Balaji temple": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Salasar_balaji_02.jpg", "Kishangarh fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kishangarh_Fort_Front.jpg/960px-Kishangarh_Fort_Front.jpg", "Ajmer Sharif Dargah": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dargah_of_Sufi_saint_Moinuddin_Chishti_Ajmer_India_%285%29.JPG/960px-Dargah_of_Sufi_saint_Moinuddin_Chishti_Ajmer_India_%285%29.JPG", "Toorji ka Jhalra stepwell": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Toorji_Ka_Jhalra.jpg/960px-Toorji_Ka_Jhalra.jpg", "Kaylana lake": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Kaylana.JPG/960px-Kaylana.JPG", "Nahargarh Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg", "Jaipur Junction station": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/%E0%A4%B0%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%B2%E0%A5%8B_%E0%A4%AE%E0%A5%8D%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%8B_%E0%A4%A6%E0%A5%87%E0%A4%B8.jpg/960px-%E0%A4%B0%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%B2%E0%A5%8B_%E0%A4%AE%E0%A5%8D%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%8B_%E0%A4%A6%E0%A5%87%E0%A4%B8.jpg", "Ambala Cantt station": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ambala_cantt_junction_station.jpg/960px-Ambala_cantt_junction_station.jpg"}};
+const COLORS = ["#c2410c","#a16207","#0f766e","#7c3aed","#be123c"];
+const TAG = {road:["t0","on the road"],walk:["tw","a short walk"],small:["ts","small detour"],long:["tl","long detour"],night:["tn","overnight"],start:["tn","start"],home:["tn","home"],train:["tn","train"]};
+const PHOTOS = DATA.photos;
+function decode(s){const pts=[];let i=0,lat=0,lng=0;while(i<s.length){for(let k=0;k<2;k++){let sh=0,r=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);const d=(r&1)?~(r>>1):(r>>1);if(k===0)lat+=d;else lng+=d}pts.push([lat/1e5,lng/1e5])}return pts}
+function route(parts){let out=[];parts.forEach(([name,rev])=>{let p=decode(DATA.poly[name]);if(rev)p=p.reverse();out=out.concat(p)});return out}
+const map = L.map("map", {scrollWheelZoom:false});
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:"&copy; OpenStreetMap contributors"}).addTo(map);
+let V = 0, layers = [], DAYS = [];
+function build(v){
+  layers.forEach(l => map.removeLayer(l));
+  DAYS = DATA.variants[v].days;
+  const vn = document.getElementById("vnote"); if (vn) vn.textContent = DATA.variants[v].note || "";
+  layers = DAYS.map((d, i) => {
+    const g = L.layerGroup(); const color = COLORS[i];
+    L.polyline(route(d.route), {color, weight:4, opacity:.85}).addTo(g);
+    (d.train||[]).forEach(t => L.polyline(t, {color:"#555", weight:3, dashArray:"6 8", opacity:.9}).bindTooltip("train, not a road").addTo(g));
+    d.markers = d.stops.map(s => {
+      const main = s[5];
+      const big = ["night","start","home","train"].includes(s[3]);
+      const m = L.circleMarker([s[1], s[2]], {radius: big ? 8 : (main ? 6 : 5), color, weight:2, fillColor: main||big ? color : "#fff", fillOpacity:1})
+        .bindPopup((PHOTOS[s[0]] ? "<img src='" + PHOTOS[s[0]] + "' alt='' style='width:220px;height:140px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px'>" : "") + "<b>" + s[0] + "</b>" + (s[4] ? "<br>" + s[4] : "") + "<br><span style='color:#777'>" + d.title.split(":")[0] + "</span>");
+      m.addTo(g); return m;
+    });
+    return g;
+  });
+  const dt = document.getElementById("dtabs"); dt.innerHTML = "";
+  ["Whole trip"].concat(DAYS.map(d => d.title.split(":")[0].replace(/ Dec$/,""))).forEach((t, n) => {
+    const b = document.createElement("button"); b.dataset.day = n; b.textContent = t;
+    b.addEventListener("click", () => render(n)); dt.appendChild(b);
+  });
+  render(0);
+}
+const daysEl = document.getElementById("days");
+function render(n){
+  daysEl.innerHTML = ""; layers.forEach(l => map.removeLayer(l));
+  const show = n === 0 ? DAYS.map((_, i) => i) : [n - 1]; const bounds = [];
+  show.forEach(i => {
+    const d = DAYS[i]; layers[i].addTo(map);
+    route(d.route).forEach(p => bounds.push(p)); d.stops.forEach(s => bounds.push([s[1], s[2]]));
+    const card = document.createElement("div"); card.className = "day";
+    const h = document.createElement("h2"); h.innerHTML = '<span class="dot" style="background:' + COLORS[i] + '"></span>';
+    h.appendChild(document.createTextNode(d.title)); card.appendChild(h);
+    const leg = document.createElement("p"); leg.className = "leg"; leg.textContent = d.leg; card.appendChild(leg);
+    (d.text||[]).forEach(t => { const p = document.createElement("p"); p.textContent = t; card.appendChild(p); });
+    if (d.timeline) { const tb = document.createElement("table"); d.timeline.forEach(([a,b]) => { const tr = document.createElement("tr"); const x = document.createElement("td"); x.textContent = a; x.style.whiteSpace="nowrap"; const y = document.createElement("td"); y.textContent = b; y.style.textAlign="left"; y.style.whiteSpace="normal"; tr.appendChild(x); tr.appendChild(y); tb.appendChild(tr); }); card.appendChild(tb); }
+    if (d.extra) { const e = document.createElement("p"); e.className = "note"; e.textContent = d.extra; card.appendChild(e); }
+    const ul = document.createElement("ul"); ul.className = "stops";
+    d.stops.forEach((s, k) => {
+      const li = document.createElement("li"); const left = document.createElement("span"); left.className = "stopname";
+      if (PHOTOS[s[0]]) { const im = document.createElement("img"); im.src = PHOTOS[s[0]]; im.alt = s[0]; im.loading = "lazy"; left.appendChild(im); }
+      const txt = document.createElement("span"); txt.textContent = s[0] + (s[4] ? " · " + s[4] : ""); left.appendChild(txt);
+      const t = document.createElement("span"); t.className = "tag " + TAG[s[3]][0]; t.textContent = TAG[s[3]][1];
+      li.appendChild(left); li.appendChild(t);
+      li.addEventListener("click", () => { if (!map.hasLayer(layers[i])) layers[i].addTo(map); map.setView([s[1], s[2]], 12); d.markers[k].openPopup(); });
+      ul.appendChild(li);
+    });
+    card.appendChild(ul); daysEl.appendChild(card);
+  });
+  map.fitBounds(bounds, {padding:[30,30]});
+  document.querySelectorAll("#dtabs button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.day === n)));
+}
+document.querySelectorAll("#vtabs button").forEach(b => b.addEventListener("click", () => {
+  V = +b.dataset.v; document.querySelectorAll("#vtabs button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); build(V);
+}));
+build(0);
+const cr = document.getElementById("credits"); const used = new Set();
+DATA.variants.forEach(v => v.days.forEach(d => d.stops.forEach(s => used.add(s[0]))));
+Object.entries(PHOTOS).filter(([n]) => used.has(n)).forEach(([name, url], k) => {
+  const m = url.match(/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?]+)/); if (!m) return;
+  const a = document.createElement("a"); a.href = "https://commons.wikimedia.org/wiki/File:" + m[1]; a.textContent = name; a.rel = "noopener";
+  if (cr.querySelector("a")) cr.appendChild(document.createTextNode(", ")); cr.appendChild(a);
+});
+</script>
+</body>
+</html>
