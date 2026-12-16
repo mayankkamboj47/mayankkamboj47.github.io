@@ -113,6 +113,7 @@ function route(parts){let out=[];parts.forEach(([name,rev])=>{let p=decode(DATA.
 const map = L.map("map", {scrollWheelZoom:false});
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:"&copy; OpenStreetMap contributors"}).addTo(map);
 let V = 0, layers = [], DAYS = [];
+const gdir = s => "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + s[1] + "," + s[2];
 function build(v){
   layers.forEach(l => map.removeLayer(l));
   DAYS = DATA.variants[v].days;
@@ -125,7 +126,7 @@ function build(v){
       const main = s[5];
       const big = ["night","start","home","train"].includes(s[3]);
       const m = L.circleMarker([s[1], s[2]], {radius: big ? 8 : (main ? 6 : 5), color, weight:2, fillColor: main||big ? color : "#fff", fillOpacity:1})
-        .bindPopup((PHOTOS[s[0]] ? "<img src='" + PHOTOS[s[0]] + "' alt='' style='width:220px;height:140px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px'>" : "") + "<b>" + s[0] + "</b>" + (s[4] ? "<br>" + s[4] : "") + "<br><span style='color:#777'>" + d.title.split(":")[0] + "</span>");
+        .bindPopup((PHOTOS[s[0]] ? "<img src='" + PHOTOS[s[0]] + "' alt='' style='width:220px;height:140px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px'>" : "") + "<b>" + s[0] + "</b>" + (s[4] ? "<br>" + s[4] : "") + "<br><span style='color:#777'>" + d.title.split(":")[0] + "</span>" + "<br><a href='" + gdir(s) + "' target='_blank' rel='noopener'><b>Directions</b></a>");
       m.addTo(g); return m;
     });
     return g;
@@ -151,11 +152,27 @@ function render(n){
     (d.text||[]).forEach(t => { const p = document.createElement("p"); p.textContent = t; card.appendChild(p); });
     if (d.timeline) { const tb = document.createElement("table"); d.timeline.forEach(([a,b]) => { const tr = document.createElement("tr"); const x = document.createElement("td"); x.textContent = a; x.style.whiteSpace="nowrap"; const y = document.createElement("td"); y.textContent = b; y.style.textAlign="left"; y.style.whiteSpace="normal"; tr.appendChild(x); tr.appendChild(y); tb.appendChild(tr); }); card.appendChild(tb); }
     if (d.extra) { const e = document.createElement("p"); e.className = "note"; e.textContent = d.extra; card.appendChild(e); }
-    const ul = document.createElement("ul"); ul.className = "stops";
+    let ul = document.createElement("ul"); ul.className = "stops";
+    const hide = d.hide || []; let split = false;
     d.stops.forEach((s, k) => {
+      if (hide.includes(s[0])) return;
+      if (d.html && !split && s[3] === "night") {
+        split = true; card.appendChild(ul);
+        const box = document.createElement("div"); box.innerHTML = d.html; card.appendChild(box);
+        box.querySelectorAll(".pick[data-stop]").forEach(el => el.addEventListener("click", e => {
+          if (e.target.closest("a")) return;
+          const j = d.stops.findIndex(x => x[0] === el.dataset.stop); if (j < 0) return;
+          if (!map.hasLayer(layers[i])) layers[i].addTo(map);
+          document.getElementById("map").scrollIntoView({behavior:"smooth", block:"center"});
+          map.setView([d.stops[j][1], d.stops[j][2]], 15); d.markers[j].openPopup();
+        }));
+        ul = document.createElement("ul"); ul.className = "stops";
+      }
       const li = document.createElement("li"); const left = document.createElement("span"); left.className = "stopname";
       if (PHOTOS[s[0]]) { const im = document.createElement("img"); im.src = PHOTOS[s[0]]; im.alt = s[0]; im.loading = "lazy"; left.appendChild(im); }
       const txt = document.createElement("span"); txt.textContent = s[0] + (s[4] ? " · " + s[4] : ""); left.appendChild(txt);
+      if (s[3] !== "start") { const dl = document.createElement("a"); dl.href = gdir(s); dl.target = "_blank"; dl.rel = "noopener"; dl.textContent = "Directions"; dl.className = "dir";
+      dl.addEventListener("click", e => e.stopPropagation()); txt.appendChild(document.createTextNode(" · ")); txt.appendChild(dl); }
       const t = document.createElement("span"); t.className = "tag " + TAG[s[3]][0]; t.textContent = TAG[s[3]][1];
       li.appendChild(left); li.appendChild(t);
       li.addEventListener("click", () => { if (!map.hasLayer(layers[i])) layers[i].addTo(map); map.setView([s[1], s[2]], 12); d.markers[k].openPopup(); });
