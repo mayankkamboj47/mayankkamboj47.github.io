@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plan 4: through Nagaur, two nights</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  :root{
+    --sand:#f6efe3; --ink:#2b2118; --muted:#7a6a58; --line:#e3d6c2;
+    --d1:#c2410c; --d2:#a16207; --d3:#0f766e; --d4:#7c3aed; --d5:#be123c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--sand);line-height:1.45}
+  header{padding:1.4rem 1.2rem .6rem;max-width:1200px;margin:0 auto}
+  h1{font-size:1.6rem;margin:0 0 .3rem;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0}
+  .stats{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem}
+  .stat b{display:block;font-size:1.15rem}
+  .stat span{color:var(--muted);font-size:.8rem}
+  main{max-width:1200px;margin:0 auto;padding:0 1.2rem 2rem;display:grid;grid-template-columns:1fr 420px;gap:1rem}
+  #map{height:640px;border-radius:12px;border:1px solid var(--line);position:sticky;top:.8rem}
+  .tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .8rem}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
+  .tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .day{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.8rem}
+  .day h2{font-size:1.05rem;margin:0 0 .2rem;display:flex;align-items:center;gap:.5rem}
+  .dot{width:.8rem;height:.8rem;border-radius:50%;display:inline-block;flex:none}
+  .leg{color:var(--muted);font-size:.88rem;margin:0 0 .6rem}
+  .day p{margin:.4rem 0;font-size:.93rem}
+  ul.stops{list-style:none;padding:0;margin:.5rem 0 0}
+  ul.stops li{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem 0;border-top:1px dashed var(--line);font-size:.9rem;cursor:pointer}
+  ul.stops li:hover{color:var(--d1)}
+  .stopname{display:flex;align-items:center;gap:.6rem}
+  .stopname img{width:84px;height:56px;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
+  .credits a{color:var(--muted)}
+  .tag{font-size:.75rem;border-radius:999px;padding:.05rem .5rem;white-space:nowrap;align-self:center}
+  .t0{background:#dcfce7;color:#166534}
+  .tw{background:#e0f2fe;color:#075985}
+  .ts{background:#fef3c7;color:#92400e}
+  .tl{background:#fee2e2;color:#991b1b}
+  .tn{background:#ede9fe;color:#5b21b6}
+  .legend{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.78rem;margin:.2rem 0 .8rem}
+  table{border-collapse:collapse;width:100%;font-size:.88rem}
+  td,th{padding:.35rem .3rem;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap}
+  section.extra{max-width:1200px;margin:0 auto;padding:0 1.2rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}
+  section.extra .day h2{display:block}
+  .note{color:var(--muted);font-size:.8rem}
+  footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2rem;color:var(--muted);font-size:.8rem}
+  @media (max-width:900px){
+    main,section.extra{grid-template-columns:1fr}
+    #map{height:420px;position:relative;top:0}
+  }
+</style>
+<style>
+  nav.plans{max-width:1200px;margin:0 auto;padding:.8rem 1.2rem 0;font-size:.85rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--muted)}
+  nav.plans a{color:var(--ink)}
+  .vt{display:inline-block;width:1.6rem;border-top:3px dashed #555;vertical-align:middle;margin-right:.3rem}
+</style>
+</head>
+<body>
+<nav class="plans"><a href="../">Original 5-day plan</a> · <a href="../plan-1/">Plan 1: reversed loop</a> · <a href="../plan-2/">Plan 2: Jaipur loop</a> · <a href="../plan-3/">Plan 3: split start</a> · <b>Plan 4: Nagaur, two nights</b></nav>
+<header>
+  <h1>Plan 4: through Nagaur, two nights</h1>
+  <p class="sub">Sun 20 to Tue 22 Dec 2026. Four people, one car. Jaipur first, Mehrangarh at midday, a night on the dunes near Jodhpur, then home through Nagaur. No Jaisalmer, home a day early.</p>
+  <div class="stats"><div class="stat"><b>about 1,550 km</b><span>the whole loop</span></div><div class="stat"><b>about 26 h</b><span>of driving</span></div><div class="stat"><b>2 nights</b><span>Bagru, desert camp</span></div><div class="stat"><b>about ₹37,000</b><span>for four with the Osian camp, about ₹9,200 each</span></div></div>
+</header>
+<main>
+  <div id="map" role="region" aria-label="Map of the route"></div>
+  <div>
+    <div class="tabs" role="group" aria-label="Choose a version" id="vtabs"><button data-v="0" aria-pressed="true">Osian camp</button><button data-v="1" aria-pressed="false">Khimsar dunes</button></div><p class="note" id="vnote"></p>
+    <div class="tabs" role="group" aria-label="Show a day" id="dtabs"></div>
+    <div class="legend">
+      <span class="tag t0">on the road</span>
+      <span class="tag tw">a short walk</span>
+      <span class="tag ts">small detour</span>
+      <span class="tag tl">long detour</span>
+      <span class="tag tn">overnight</span>
+    </div>
+    <div id="days"></div>
+  </div>
+</main>
+<section class="extra">
+<div class="day"><h2>Where you sleep</h2><table><tr><th>Night</th><th>Stay</th><th>Rate</th></tr><tr><th>Sun 20</th><th>Hotel Highway King, Bagru, 2 rooms, pool, Google 4.2</th><th>about ₹6,880 for both rooms</th></tr><tr><th>Mon 21, Osian</th><th>Camp Thar, Google 4.2 from 1,050 reviews, pool, breakfast</th><th>about ₹3,057 a room</th></tr><tr><td></td><td>Safari Camp Osian, Google 4.3 from 836 reviews</td><td>about ₹4,858 a room</td></tr><tr><td></td><td>Marudhara Desert Camp, Google 4.9 from 56 reviews</td><td>about ₹6,783 a room</td></tr><tr><th>Mon 21, Khimsar</th><th>Khimsar Sand Dunes Resort, Google 4.6 from 1,164 reviews, pool, breakfast</th><th>not shown online; ask the resort</th></tr><tr><td></td><td>Welcomhotel ITC Fort &amp; Dunes, Google 4.4</td><td>about ₹11,149 a room</td></tr></table><p class="note">The Osian rates were Google's listed prices for Sat 19 Dec for two guests, read on 16 Dec; the Khimsar ones were for Mon 21 Dec. None is rechecked for four in two rooms on these nights, and it isn't clear which include dinner or the camel ride. Nothing is booked.</p></div><div class="day"><h2>What it costs for four (estimates)</h2><table><tr><th></th><th>Osian camp</th><th>Khimsar dunes</th></tr><tr><td>Fuel, about 1,550 km at ₹8 a km</td><td>₹12,500</td><td>₹12,300</td></tr><tr><td>Tolls</td><td>₹2,400</td><td>₹2,400</td></tr><tr><td>Bagru, 2 rooms</td><td>₹6,880</td><td>₹6,880</td></tr><tr><td>Desert night, 2 rooms</td><td>₹6,100</td><td>not known; ₹22,300 at ITC's rate</td></tr><tr><td>Camel or jeep ride</td><td>₹3,000</td><td>₹3,000</td></tr><tr><td>Food</td><td>₹4,000</td><td>₹4,000</td></tr><tr><td>Tickets and extras</td><td>₹2,000</td><td>₹2,000</td></tr><tr><th>Total</th><th>about ₹37,000, about ₹9,200 each</th><th>about ₹31,000 plus the Khimsar night</th></tr></table></div><div class="day"><h2>The desert night</h2>
+<p><strong>Osian</strong> is a temple town about 65 km north of Jodhpur with a patch of dunes and a row of camps on its edge. A travel blog (StayVista, 2026) puts a camel safari at about ₹1,000 to ₹1,500, a jeep at about ₹1,400 to ₹2,500, and a camp night at about ₹2,500 to ₹6,000 a person; treat those as rough.</p>
+<p><strong>Khimsar</strong> is a village on the Jodhpur–Nagaur road with a dune resort a few km from its old fort. It costs you 36 more minutes on Monday and saves you about 1 h 10 on Tuesday.</p>
+<p>Both are smaller dune patches than Sam near Jaisalmer, so expect a sunset ride and a camp evening rather than an empty sea of sand.</p></div><div class="day"><h2>Good to know</h2><p><strong>What this plan trades:</strong> about 550 km and a day less than Plans 1 and 2, and the cheapest of the four, but no Jaisalmer, and the trip ends on its longest drive rather than its shortest.</p><p><strong>Fog:</strong> IMD's warning on 14 Dec was for dense fog in Haryana, Punjab and Delhi until 18 Dec, with no warning yet for the days after. Check again the evening before you leave, and slow right down if it comes in on the dark morning stretch.</p>
+<p><strong>Drivers:</strong> swap every 2 hours, and keep the person in the front seat awake and talking on the 4 AM starts. Packed breakfast saves a stop.</p><p><strong>Watch list:</strong> this plan needs Bagru on Sun 20 and the dune stay on Mon 21. It needs no Sam Dhani, Jodhpur or Bikaner night.</p></div><div class="day"><h2>What to bring, and easy things to miss</h2>
+<p><strong>Papers:</strong> ID for all four (camps and hotels ask for every guest's), licence, RC, insurance and pollution certificate, FASTag topped up, and a full tank before each empty stretch.</p>
+<p><strong>Car:</strong> a service check before you leave (tyres and spare, oil, coolant, brakes, fog lamps, wipers), jack and puncture kit.</p>
+<p><strong>Cold and sand:</strong> jackets for the camp night, caps, sunglasses, a scarf against blowing sand, sunscreen, lip balm, closed shoes.</p>
+<p><strong>Phones:</strong> power bank, car charger, Google Maps downloaded offline for western Rajasthan, screenshots of bookings. Signal on the desert roads can be weak.</p>
+<p><strong>Money:</strong> cash in small notes for camel men, dhabas, tips and parking, since UPI can fail in the dunes.</p>
+<p><strong>Health:</strong> a small first-aid kit, ORS, motion-sickness tablets, regular medicines, water and snacks for the long stretches.</p>
+<p><strong>Places:</strong> Pushkar serves no meat, eggs or alcohol. Temples ask for shoes off, so carry socks. Mehrangarh charges extra for cameras.</p></div>
+</section>
+<footer>
+  Lines on the map follow the actual roads (OpenStreetMap routing), so they can differ a little from the road Google picks on the day. Drive times are from Google Maps on the evening of 16 Dec 2026 unless marked as an estimate; traffic and fog on the day will change them. Prices are estimates and nothing is booked. 
+  <p class="credits" id="credits">Photos from Wikimedia Commons; tap a name to see the photographer and licence: </p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const DATA = {"variants": [{"name": "Osian camp", "note": "The cheaper desert night, with Osian's old temples. Tuesday is the longer drive, about 12 hours on Google.", "days": [{"title": "Sun 20 Dec: home to Jaipur", "leg": "508 km, about 7 h 25 (Google). Leave 4 AM, in about 1 PM", "route": [["y_jaipur_bagru", false]], "text": ["An easier first day that ends in Jaipur with the whole afternoon for Amber Fort and the old city, then a quiet highway hotel west of the city."], "extra": "The map line takes the new Ambala–Kotputli expressway (NH152D) through Kaithal, Jind and Narnaul: 461 km, about 7 h 35 on Google. Google's fastest on 16 Dec was 508 km via NE4, about 10 minutes quicker. Either works; the expressway is emptier.", "stops": [["Yamunanagar", 30.129, 77.2674, "start", "", true], ["Amber Fort", 26.9854865, 75.8513454, "road", "open till 9 PM, 2 to 3 hours inside", true], ["Jal Mahal", 26.9534584, 75.8461235, "road", "seen from the lakeside road", true], ["Nahargarh Fort", 26.937255, 75.81549, "long", "up the hill, for the sunset view", false], ["Hawa Mahal", 26.9240458, 75.8267144, "road", "open till 6:30 PM", true], ["City Palace", 26.9257943, 75.8236714, "walk", "next to Hawa Mahal", false], ["Jantar Mantar", 26.924762, 75.82456, "walk", "next to Hawa Mahal", false], ["Albert Hall Museum", 26.9115849, 75.819412, "road", "lit up after dark", true], ["Hotel Highway King, Bagru", 26.8304307, 75.5708461, "night", "about ₹3,440 a room, pool", true]]}, {"title": "Mon 21 Dec: Mehrangarh at midday, sunset on the Osian dunes", "leg": "371 km, about 6 h 32 of driving (Google, Bagru to Mehrangarh to the camp). Leave 6 AM, at Osian about 3 PM", "route": [["bagru_mehr", false], ["mehr_osian", false]], "text": ["The easiest Monday of any plan: no 4 AM alarm, the fort at lunchtime, and the dunes with time to spare before sunset."], "timeline": [["6:00 AM", "Leave Bagru, breakfast on the way near Ajmer"], ["about 11:45 AM", "Mehrangarh Fort and Jaswant Thada, about 2 hours with lunch"], ["about 1:45 PM", "Leave Jodhpur, past Mandore Garden"], ["about 3:00 PM", "Osian temples: the Sachiya Mata temple on the hill and the 8th-century Mahavira Jain temple"], ["about 4:30 PM", "Camel or jeep ride on the dunes for sunset (about 5:50 PM, estimate)"], ["night", "Dinner, a fire and the stars"]], "stops": [["Hotel Highway King, Bagru", 26.8304307, 75.5708461, "start", "", true], ["Kishangarh fort", 26.57, 74.87, "small", "about 3 km off", false], ["Ajmer Sharif Dargah", 26.4561, 74.6282, "small", "about 6 km into Ajmer", false], ["Mehrangarh Fort", 26.2981883, 73.0186098, "road", "about 11:45 AM, museum 9 to 5, camera ticket extra", true], ["Jaswant Thada", 26.3040998, 73.0253613, "walk", "next to the fort", false], ["Mandore Garden", 26.3525047, 73.0353164, "road", "less than 1 km off the road out of Jodhpur", false], ["Osian temples", 26.72456, 72.89178, "road", "Sachiya Mata and the old Jain temple, about an hour", true], ["Camp Thar, Osian dunes", 26.72307, 72.87408, "night", "Google 4.2, about ₹3,057 a room; one of several camps here", true]]}, {"title": "Tue 22 Dec: dune sunrise, Nagaur fort, then home", "leg": "686 km, about 12 h 07 of driving (Google, Osian to Nagaur to home). Leave 7:45 AM, home about 10 PM", "route": [["osian_y", false]], "text": ["The long day, and the price of a cheap camp off the road home. Watch the sunrise, then it's Nagaur's fort and the straight run back through Salasar, Fatehpur and Hisar.", "Skip the sunrise and leave at 6:30 AM, and you're home about 8:30 PM, seeing the fort only from outside."], "timeline": [["7:20 AM", "Sunrise on the dunes (estimate), breakfast at the camp"], ["7:45 AM", "Leave"], ["about 9:45 AM", "Nagaur fort, about 1 hour"], ["about 1:30 PM", "Lunch near Fatehpur"], ["about 10 PM", "Home"]], "stops": [["Camp Thar, Osian dunes", 26.72307, 72.87408, "start", "", true], ["Nagaur fort", 27.2023, 73.7339, "road", "about 1 hour; I haven't confirmed its opening time", true], ["Salasar Balaji temple", 27.72, 74.71, "road", "on the road", false], ["Fatehpur painted havelis", 27.9993, 74.9617, "road", "the road runs through the town", false], ["Firoz Shah palace, Hisar", 29.1663, 75.7206, "road", "on the road through Hisar", false], ["Brahma Sarovar, Kurukshetra", 29.96, 76.83, "small", "about 3 km off", false], ["Yamunanagar", 30.129, 77.2674, "home", "", true]]}]}, {"name": "Khimsar dunes", "note": "Already on the road home, so Tuesday is about 1 h 10 shorter. The dunes resort lists no rate online.", "days": [{"title": "Sun 20 Dec: home to Jaipur", "leg": "508 km, about 7 h 25 (Google). Leave 4 AM, in about 1 PM", "route": [["y_jaipur_bagru", false]], "text": ["An easier first day that ends in Jaipur with the whole afternoon for Amber Fort and the old city, then a quiet highway hotel west of the city."], "extra": "The map line takes the new Ambala–Kotputli expressway (NH152D) through Kaithal, Jind and Narnaul: 461 km, about 7 h 35 on Google. Google's fastest on 16 Dec was 508 km via NE4, about 10 minutes quicker. Either works; the expressway is emptier.", "stops": [["Yamunanagar", 30.129, 77.2674, "start", "", true], ["Amber Fort", 26.9854865, 75.8513454, "road", "open till 9 PM, 2 to 3 hours inside", true], ["Jal Mahal", 26.9534584, 75.8461235, "road", "seen from the lakeside road", true], ["Nahargarh Fort", 26.937255, 75.81549, "long", "up the hill, for the sunset view", false], ["Hawa Mahal", 26.9240458, 75.8267144, "road", "open till 6:30 PM", true], ["City Palace", 26.9257943, 75.8236714, "walk", "next to Hawa Mahal", false], ["Jantar Mantar", 26.924762, 75.82456, "walk", "next to Hawa Mahal", false], ["Albert Hall Museum", 26.9115849, 75.819412, "road", "lit up after dark", true], ["Hotel Highway King, Bagru", 26.8304307, 75.5708461, "night", "about ₹3,440 a room, pool", true]]}, {"title": "Mon 21 Dec: Mehrangarh at midday, sunset on the Khimsar dunes", "leg": "412 km, about 7 h 08 of driving (Google, Bagru to Mehrangarh to the resort). Leave 6 AM, at Khimsar about 3:45 PM", "route": [["bagru_mehr", false], ["mehr_khimsar", false]], "text": ["The easiest Monday of any plan: no 4 AM alarm, the fort at lunchtime, and the dunes with time to spare before sunset."], "timeline": [["6:00 AM", "Leave Bagru, breakfast on the way near Ajmer"], ["about 11:45 AM", "Mehrangarh Fort and Jaswant Thada, about 2 hours with lunch"], ["about 1:45 PM", "Leave Jodhpur, past Mandore Garden"], ["about 3:45 PM", "Check in at the dunes resort; Khimsar's fort is about 4 km away"], ["about 4:30 PM", "Camel or jeep ride on the dunes for sunset (about 5:50 PM, estimate)"], ["night", "Dinner, a fire and the stars"]], "stops": [["Hotel Highway King, Bagru", 26.8304307, 75.5708461, "start", "", true], ["Kishangarh fort", 26.57, 74.87, "small", "about 3 km off", false], ["Ajmer Sharif Dargah", 26.4561, 74.6282, "small", "about 6 km into Ajmer", false], ["Mehrangarh Fort", 26.2981883, 73.0186098, "road", "about 11:45 AM, museum 9 to 5, camera ticket extra", true], ["Jaswant Thada", 26.3040998, 73.0253613, "walk", "next to the fort", false], ["Mandore Garden", 26.3525047, 73.0353164, "road", "less than 1 km off the road out of Jodhpur", false], ["Khimsar Fort", 26.9769, 73.4008, "road", "16th-century fort, now a hotel, about 4 km from the dunes", false], ["Khimsar Sand Dunes Resort", 27.0154, 73.4, "night", "Google 4.6, 3-star, breakfast included; rate not shown online", true]]}, {"title": "Tue 22 Dec: dune sunrise, Nagaur fort, then home", "leg": "619 km, about 10 h 56 of driving (Google, Khimsar to Nagaur to home). Leave 8 AM, home about 9 PM", "route": [["khimsar_y", false]], "text": ["Still a long day, but you start 50 minutes from Nagaur, already pointed home. Sunrise on the dunes, breakfast, then the fort and the straight run back.", "Without the fort visit you're home about 8 PM."], "timeline": [["7:20 AM", "Sunrise on the dunes (estimate), breakfast"], ["8:00 AM", "Leave"], ["about 9:00 AM", "Nagaur fort, about 1 hour"], ["about 1:00 PM", "Lunch near Fatehpur"], ["about 9 PM", "Home"]], "stops": [["Khimsar Sand Dunes Resort", 27.0154, 73.4, "start", "", true], ["Nagaur fort", 27.2023, 73.7339, "road", "about 1 hour; I haven't confirmed its opening time", true], ["Salasar Balaji temple", 27.72, 74.71, "road", "on the road", false], ["Fatehpur painted havelis", 27.9993, 74.9617, "road", "the road runs through the town", false], ["Firoz Shah palace, Hisar", 29.1663, 75.7206, "road", "on the road through Hisar", false], ["Brahma Sarovar, Kurukshetra", 29.96, 76.83, "small", "about 3 km off", false], ["Yamunanagar", 30.129, 77.2674, "home", "", true]]}]}], "poly": {"y_bik": "cq{vDghrvMzfQrlTjuF`aRduF|{~@kyB`aWrqDtkJplQhrRbsFcfDdrI~dBvtLhbc@bgUleY_\\xoHb}Mdr_@||YdlCjkGraMdiQlfLfd@j_ObsJniInbLoaIfnPn~M|{a@roD~jZl|TfdDp~PlwIroAblQ~wYxda@lp]pvBjrHdeExdCfck@~jJjyFmmAcdFbhe@pI|gd@x|BtjSy_Gdij@hu@tzM_eFlg`AndFdpb@}_@x`Q~dInaa@mDvnJ", "bik_jsm_sam": "ih~iDmon~LiyAfvA~\\hhB}lAjuLecBvbBxu@|zIp|KviJ|o@znJ|~M~~I~aDvxK`zKvbNvbBlmG~zD|gBxqKfoN|rMnoH~{Wbvb@l|BfzHfoTduLlsQ`jBfwFs_HrtLwuDbuFnkBdlAjuEkU~gDdsNt`b@jn@rx]ofApcAbWphGznCbpCjuL|t@wwDngTo{CbsHmmD~iCmgDtcQj`Af|Kol@hmFvn@ljPn}Snp}@dPdaDsgBfoBwXb_GhhDxdTws@frEtK`zPxgC|aSvyBdjDaD~rJlzB`~FwT`gB", "sam_jod": "in}bDekpmLvTagBmzBa~F`D_sJwyBejDshCwaSuLqyPtkAmfFmcEmsT|^}_FlfBilBePeaDo}Sop}@wn@mjPnl@imFk`Ag|KlgDucQlmD_jCn{CcsHvCuxCpfDweLF}_EdjAcx@ppHgpUhuBgyOl\\imQdwC{kGtKw|Ih}MqcCl_GbiAvwXof@hgC{tGtwEwqCh~F_o@j{FaeFpNkyF`tFwrAbuAglCduDin@pwFizFc}@}rBf~EykIooEalIbMs_Qc|@wvDh|A}hSe~Bi}Mn{D_sDoBsxBhbAtY", "jod_y_osrm": "sum_Dknw|LmidAga]yvSif\\yxj@cuNux^mws@o`@cxN_xOuvAskLgpYsr^_oXcbJyzt@edWwuOacOcrs@kje@cue@ytQicMigt@msGek}@c_fAo|IauA_~CowP{lZc_U}za@yoDsmPe}MwdLz_IqtJykI}b@_}NavY_jZi~YujC_~Lwbi@chUmgYctLeac@seQn`Ay_W{}]vyBicWyuFc|~@s|Xong@", "y_jaipur_bagru": "cq{vDghrvMf}Xtng@beDvioAvvnJ|aaBnoj@ziDfqOmzTp}nAnqt@jtr@mDbdVz_TvfKhnCbkA~r@p|Nzpo@", "bagru_mehr": "wgwbDixflMz}Ilce@p|Cb~HlqN|fTtsB~_O|gEvjLfuD`}^imAhaGrdAx}CfeEn~E~xG|dQhkFov@jdEfnAliNjzObd@tmCrqMt_Mpf@`fC~tOlbK~uFdiMxpHnwFl~@`wCmVlaKd~ChgDjK|}QeiA|BmbDjrDgqE`qJuvE|eEgbDbdNyFrqWe}A~uF`fAlxC}r@hgNymHd`\\miBrhO|MxwKfyAtpHgf@~xGrxB`sQcxCppLh`@vrIktDyFvAzwB", "bagru_jpjn_pushkar_ghoomar": "wgwbDixflMy{GmoZ}sF{mOe_@|m@tjBzoAleGphSt}Ojyx@p|Cb~HjwNlsTrjB~iNt{Fn~RreCl|XckAvpGtgGfdJzbHxnQix@qRwrEfhOjwKreLa}BzoBmcDxXwtCnnGcj@pbD`x@dnCogAb{JanCzzEmxBrfNmeEniLoPp|W|wEv`Fn{EkgAhqGufEryGlTnuEusA|yJzmD`aHlhKrvEr|C`}OpzDziAlbDlz@h@sG~tWe}A~uF`fAlxC}r@hgNymHd`\\giBbfOvMhzKfyAtpHgf@~xGrxB`sQcxCppLh`@vrIyqBbQ", "mehr_osian": "muo_Dmot|L_f@iuB}~A{k@kgD|j@}xB_yCu|Cu|@}^by@wzDnpBoy@`mA_iOz}Fu|AfV}lEs`E\\z_@mxNdsJ}mC`pDq}DsGmmBxmA~K|v@iu@rv@b[hmC", "osian_y": "yibbD_fx{Le~i@qaf@ccFulQmt@ilx@c`T_le@wwSgsMauQwbc@sr^_oXmaJmyt@sgWu{OcdO}fy@o{t@wdp@qaKf}Codi@qbIil_AqigAo|IauAgzEowR}rXu`Ssza@aoDy|]qyUmlG`nIk~B}xQiwY{kZi~YujC_~Lwbi@chUmgYkvLkdc@wwP|iAs{Q}|R{jHsgbBs|Xong@", "mehr_khimsar": "muo_Dmot|L_f@iuB}~A{k@kgD|j@}zBmzCk}D}eAmkNirH}|LgdD{`D{FwsLcfFunGmnK{tCamHgqFyhFmcEwq@whGl{@_rEi}C{sLqmDihCcmBuoCi}@}Hf_AkkCwTuA`i@ifBvA", "khimsar_y": "gh{cDgp__Mh_GivAs|Myx_@{u\\mb\\auQwbc@sr^_oXmaJmyt@sgWu{OcdO}fy@o{t@wdp@qaKf}Codi@qbIil_AqigAo|IauAgzEowR}rXu`Ssza@aoDy|]qyUmlG`nIk~B}xQiwY{kZi~YujC_~Lwbi@chUmgYkvLkdc@wwP|iAs{Q}|R{jHsgbBs|Xong@"}, "photos": {"Amber Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/960px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg", "Jal Mahal": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg/960px-Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg", "Hawa Mahal": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg", "City Palace": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Chandra_Mahal%2C_City_Palace%2C_Jaipur%2C_20191218_0951_9043.jpg/960px-Chandra_Mahal%2C_City_Palace%2C_Jaipur%2C_20191218_0951_9043.jpg", "Jantar Mantar": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Jantar_Mantar_at_Jaipur.jpg/960px-Jantar_Mantar_at_Jaipur.jpg", "Albert Hall Museum": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Albert_Hall_%28_Jaipur_%29.jpg/960px-Albert_Hall_%28_Jaipur_%29.jpg", "Birla Mandir": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Birla_Mandir_Jaipur_%282022-07%29.jpg/960px-Birla_Mandir_Jaipur_%282022-07%29.jpg", "Kishangarh marble yard": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/This_Place%28Dumping_Yard%29_belong_to_the_Kishangarh%2C_Rajasthan._%22Moon_land_of_Rajasthan%22.jpg/960px-This_Place%28Dumping_Yard%29_belong_to_the_Kishangarh%2C_Rajasthan._%22Moon_land_of_Rajasthan%22.jpg", "Ana Sagar lake, Ajmer": "https://upload.wikimedia.org/wikipedia/commons/f/f1/The_Anas%C4%81gar_Lake_1_PHOTOGRAPHED_BY_FATEH.RawKEy.jpg", "Pushkar lake": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg/960px-Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg", "Brahma temple, Pushkar": "https://upload.wikimedia.org/wikipedia/commons/3/39/Brahma_Temple%2C_Pushkar.jpg", "Mehrangarh Fort and zipline": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mehrangarh_Fort_sanhita.jpg/960px-Mehrangarh_Fort_sanhita.jpg", "Jaswant Thada": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Jaswant_Thada_Dawn.jpg/960px-Jaswant_Thada_Dawn.jpg", "Umaid Bhawan museum": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg/960px-1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg", "Mandore Garden": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Temples_at_Mandor_%284571805346%29.jpg/960px-Temples_at_Mandor_%284571805346%29.jpg", "Pokaran Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Pokhran_Fort.JPG/960px-Pokhran_Fort.JPG", "Jaisalmer War Museum": "https://upload.wikimedia.org/wikipedia/commons/6/69/The_Honour_Walls_at_Jaisalmer_War_Museum.jpg", "Jaisalmer Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Jaisalmer_forteresse.jpg/960px-Jaisalmer_forteresse.jpg", "Patwon ki Haveli": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Patwon_Ki_Haveli_-_26140771308.jpg/960px-Patwon_Ki_Haveli_-_26140771308.jpg", "Gadisar lake": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Main_entrance_of_Gadisar_Lake.jpg/960px-Main_entrance_of_Gadisar_Lake.jpg", "Kuldhara abandoned village": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Kuldhara%2C_an_abandoned_village_%2830738705327%29.jpg/960px-Kuldhara%2C_an_abandoned_village_%2830738705327%29.jpg", "Bada Bagh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Resting_places.jpg/960px-Resting_places.jpg", "Karni Mata temple, Deshnoke": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/20191212_%C5%9Awi%C4%85tynia_Karni_Maty_w_De%C5%9Bnok_1031_8078_DxO.jpg/960px-20191212_%C5%9Awi%C4%85tynia_Karni_Maty_w_De%C5%9Bnok_1031_8078_DxO.jpg", "Camel research centre": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Camels_at_Camel_Research_Farm%2C_Bikaner.jpg/960px-Camels_at_Camel_Research_Farm%2C_Bikaner.jpg", "Lalgarh Palace": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/The_Laxmi_Niwas_Palace%2C_Bikaner%2C_Rajasthan.jpg/960px-The_Laxmi_Niwas_Palace%2C_Bikaner%2C_Rajasthan.jpg", "Junagarh Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/India_Bikaner_Junagarh_Fort.jpg/960px-India_Bikaner_Junagarh_Fort.jpg", "Bhandasar Jain temple": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Bhandasar_Jain_temple_exterior_-_1.jpg/960px-Bhandasar_Jain_temple_exterior_-_1.jpg", "RTDC Sam Dhani, Sam dunes": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Thar_desert_Rajasthan_India.jpg/960px-Thar_desert_Rajasthan_India.jpg", "Fatehpur painted havelis": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Le_Prince_Haveli_courtyard.JPG/960px-Le_Prince_Haveli_courtyard.JPG", "Brahma Sarovar, Kurukshetra": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Holy_pic_kkr.jpg/960px-Holy_pic_kkr.jpg", "Firoz Shah palace, Hisar": "https://upload.wikimedia.org/wikipedia/commons/9/99/Fort_of_Firoz_Shah_Tughlaq_at_Hisar.jpg", "Shri Dungargarh": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Sri_Dungargarh_Ramkishan_Suthar.jpg/960px-Sri_Dungargarh_Ramkishan_Suthar.jpg", "Gajner lake and palace": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Gajner_Wildlife_Sanctuary-MBP-20131009.jpg/960px-Gajner_Wildlife_Sanctuary-MBP-20131009.jpg", "Khichan crane village": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/RJ_SH_19-Khichan-1-20131009.jpg/960px-RJ_SH_19-Khichan-1-20131009.jpg", "Ramdevra temple": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ramdevra-02-20131009.jpg/960px-Ramdevra-02-20131009.jpg", "Nagaur fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Nagaur_Fort.JPG/960px-Nagaur_Fort.JPG", "Salasar Balaji temple": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Salasar_balaji_02.jpg", "Kishangarh fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kishangarh_Fort_Front.jpg/960px-Kishangarh_Fort_Front.jpg", "Ajmer Sharif Dargah": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dargah_of_Sufi_saint_Moinuddin_Chishti_Ajmer_India_%285%29.JPG/960px-Dargah_of_Sufi_saint_Moinuddin_Chishti_Ajmer_India_%285%29.JPG", "Toorji ka Jhalra stepwell": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Toorji_Ka_Jhalra.jpg/960px-Toorji_Ka_Jhalra.jpg", "Kaylana lake": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Kaylana.JPG/960px-Kaylana.JPG", "Nahargarh Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg", "Jaipur Junction station": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/%E0%A4%B0%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%B2%E0%A5%8B_%E0%A4%AE%E0%A5%8D%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%8B_%E0%A4%A6%E0%A5%87%E0%A4%B8.jpg/960px-%E0%A4%B0%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%B2%E0%A5%8B_%E0%A4%AE%E0%A5%8D%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%8B_%E0%A4%A6%E0%A5%87%E0%A4%B8.jpg", "Ambala Cantt station": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ambala_cantt_junction_station.jpg/960px-Ambala_cantt_junction_station.jpg", "Mehrangarh Fort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mehrangarh_Fort_sanhita.jpg/960px-Mehrangarh_Fort_sanhita.jpg", "Osian temples": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Osiyan1_photo_wiki.jpg", "Sachiya Mata temple, Osian": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Osiyan_Mata_Temple%2C_Osiyan%2C_Jodhpur_02.jpg/960px-Osiyan_Mata_Temple%2C_Osiyan%2C_Jodhpur_02.jpg", "Camp Thar, Osian dunes": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Thar_desert_Rajasthan_India.jpg/960px-Thar_desert_Rajasthan_India.jpg", "Khimsar Sand Dunes Resort": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Thar_desert_Rajasthan_India.jpg/960px-Thar_desert_Rajasthan_India.jpg", "Khimsar Fort": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Khimsar_Fort_Pvt..jpg"}};
+const COLORS = ["#c2410c","#a16207","#0f766e","#7c3aed","#be123c"];
+const TAG = {road:["t0","on the road"],walk:["tw","a short walk"],small:["ts","small detour"],long:["tl","long detour"],night:["tn","overnight"],start:["tn","start"],home:["tn","home"],train:["tn","train"]};
+const PHOTOS = DATA.photos;
+function decode(s){const pts=[];let i=0,lat=0,lng=0;while(i<s.length){for(let k=0;k<2;k++){let sh=0,r=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);const d=(r&1)?~(r>>1):(r>>1);if(k===0)lat+=d;else lng+=d}pts.push([lat/1e5,lng/1e5])}return pts}
+function route(parts){let out=[];parts.forEach(([name,rev])=>{let p=decode(DATA.poly[name]);if(rev)p=p.reverse();out=out.concat(p)});return out}
+const map = L.map("map", {scrollWheelZoom:false});
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:"&copy; OpenStreetMap contributors"}).addTo(map);
+let V = 0, layers = [], DAYS = [];
+function build(v){
+  layers.forEach(l => map.removeLayer(l));
+  DAYS = DATA.variants[v].days;
+  const vn = document.getElementById("vnote"); if (vn) vn.textContent = DATA.variants[v].note || "";
+  layers = DAYS.map((d, i) => {
+    const g = L.layerGroup(); const color = COLORS[i];
+    L.polyline(route(d.route), {color, weight:4, opacity:.85}).addTo(g);
+    (d.train||[]).forEach(t => L.polyline(t, {color:"#555", weight:3, dashArray:"6 8", opacity:.9}).bindTooltip("train, not a road").addTo(g));
+    d.markers = d.stops.map(s => {
+      const main = s[5];
+      const big = ["night","start","home","train"].includes(s[3]);
+      const m = L.circleMarker([s[1], s[2]], {radius: big ? 8 : (main ? 6 : 5), color, weight:2, fillColor: main||big ? color : "#fff", fillOpacity:1})
+        .bindPopup((PHOTOS[s[0]] ? "<img src='" + PHOTOS[s[0]] + "' alt='' style='width:220px;height:140px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px'>" : "") + "<b>" + s[0] + "</b>" + (s[4] ? "<br>" + s[4] : "") + "<br><span style='color:#777'>" + d.title.split(":")[0] + "</span>");
+      m.addTo(g); return m;
+    });
+    return g;
+  });
+  const dt = document.getElementById("dtabs"); dt.innerHTML = "";
+  ["Whole trip"].concat(DAYS.map(d => d.title.split(":")[0].replace(/ Dec$/,""))).forEach((t, n) => {
+    const b = document.createElement("button"); b.dataset.day = n; b.textContent = t;
+    b.addEventListener("click", () => render(n)); dt.appendChild(b);
+  });
+  render(0);
+}
+const daysEl = document.getElementById("days");
+function render(n){
+  daysEl.innerHTML = ""; layers.forEach(l => map.removeLayer(l));
+  const show = n === 0 ? DAYS.map((_, i) => i) : [n - 1]; const bounds = [];
+  show.forEach(i => {
+    const d = DAYS[i]; layers[i].addTo(map);
+    route(d.route).forEach(p => bounds.push(p)); d.stops.forEach(s => bounds.push([s[1], s[2]]));
+    const card = document.createElement("div"); card.className = "day";
+    const h = document.createElement("h2"); h.innerHTML = '<span class="dot" style="background:' + COLORS[i] + '"></span>';
+    h.appendChild(document.createTextNode(d.title)); card.appendChild(h);
+    const leg = document.createElement("p"); leg.className = "leg"; leg.textContent = d.leg; card.appendChild(leg);
+    (d.text||[]).forEach(t => { const p = document.createElement("p"); p.textContent = t; card.appendChild(p); });
+    if (d.timeline) { const tb = document.createElement("table"); d.timeline.forEach(([a,b]) => { const tr = document.createElement("tr"); const x = document.createElement("td"); x.textContent = a; x.style.whiteSpace="nowrap"; const y = document.createElement("td"); y.textContent = b; y.style.textAlign="left"; y.style.whiteSpace="normal"; tr.appendChild(x); tr.appendChild(y); tb.appendChild(tr); }); card.appendChild(tb); }
+    if (d.extra) { const e = document.createElement("p"); e.className = "note"; e.textContent = d.extra; card.appendChild(e); }
+    const ul = document.createElement("ul"); ul.className = "stops";
+    d.stops.forEach((s, k) => {
+      const li = document.createElement("li"); const left = document.createElement("span"); left.className = "stopname";
+      if (PHOTOS[s[0]]) { const im = document.createElement("img"); im.src = PHOTOS[s[0]]; im.alt = s[0]; im.loading = "lazy"; left.appendChild(im); }
+      const txt = document.createElement("span"); txt.textContent = s[0] + (s[4] ? " · " + s[4] : ""); left.appendChild(txt);
+      const t = document.createElement("span"); t.className = "tag " + TAG[s[3]][0]; t.textContent = TAG[s[3]][1];
+      li.appendChild(left); li.appendChild(t);
+      li.addEventListener("click", () => { if (!map.hasLayer(layers[i])) layers[i].addTo(map); map.setView([s[1], s[2]], 12); d.markers[k].openPopup(); });
+      ul.appendChild(li);
+    });
+    card.appendChild(ul); daysEl.appendChild(card);
+  });
+  map.fitBounds(bounds, {padding:[30,30]});
+  document.querySelectorAll("#dtabs button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.day === n)));
+}
+document.querySelectorAll("#vtabs button").forEach(b => b.addEventListener("click", () => {
+  V = +b.dataset.v; document.querySelectorAll("#vtabs button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); build(V);
+}));
+build(0);
+const cr = document.getElementById("credits"); const used = new Set();
+DATA.variants.forEach(v => v.days.forEach(d => d.stops.forEach(s => used.add(s[0]))));
+Object.entries(PHOTOS).filter(([n]) => used.has(n)).forEach(([name, url], k) => {
+  const m = url.match(/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?]+)/); if (!m) return;
+  const a = document.createElement("a"); a.href = "https://commons.wikimedia.org/wiki/File:" + m[1]; a.textContent = name; a.rel = "noopener";
+  if (cr.querySelector("a")) cr.appendChild(document.createTextNode(", ")); cr.appendChild(a);
+});
+</script>
+</body>
+</html>
